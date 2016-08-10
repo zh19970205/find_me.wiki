@@ -37,6 +37,8 @@ Try:
 -10.57472652
 ```
 
+get_data.sh is just a script copying POSCAR, POTCAR, and config.json from test/ to .
+
 POSCAR:
 ```
 H2O
@@ -70,7 +72,7 @@ there are some options for pso: omega, phip, phig.
 
 #### Attention
 
-find_me need VASP without mpi, or there will be conflict between mpi in VASP and it in find_me. 
+find_me need VASP **without** mpi, or there will be conflict between mpi in VASP and it in find_me. 
 It is general knowledge that parallel program isn't as efficient as serial program. 
 
 ![http://cms.mpi.univie.ac.at/vasp/vasp/img49.png](http://cms.mpi.univie.ac.at/vasp/vasp/img49.png)
@@ -79,12 +81,58 @@ so we decide to give the parallel chance to optimization method, for its good pa
 
 So please compile a version without mpi for VASP and rename it as "vasp_without_mpi" and put it into $PATH
 
-## About repo
+### [PSO](https://en.wikipedia.org/wiki/Particle_swarm_optimization)
 
-- please ignore README.md
-- shared.py is wrap of VASP
-- surf_energy.py is is calculate energy with random structure, just for test
-- pso_find_me.py is
+the code is in [pso_find_me.py](https://github.com/zh19970205/find_me/blob/master/pso_find_me.py), Just for test and contrasts. You can ignore it. 
 
+Try:
+```
+# ./get_data.sh H2O
+```
+and set times 3 and cores 3 in POSCAR, and
+```
+# mpirun -n 3 python pso_find_me.py
+[0.6396422576541099, -1.178237412205891, 0.7174609562987219]
+-6.90623521
+[0.6396422576541099, -1.178237412205891, 0.7174609562987219]
+-6.90623521
+[0.6396422576541099, -1.178237412205891, 0.7174609562987219]
+-6.90623521
+[1.0460718276254388, -0.3878937232244988, 0.718089995806529]
+-8.21903742
+```
+it will output parameters and energy of the observed minimum energy structure for each time.
+
+### random search
+
+the code is in [surf_energy.py](https://github.com/zh19970205/find_me/blob/master/surf_energy.py), Just for test. You can ignore it. 
+
+Try:
+```
+# ./get_data.sh H2O
+```
+and set times 3 and cores 3 in POSCAR, and
+```
+# mpirun -n 3 python surf_energy.py
+[0.5729802365387486, -0.5199666951689141, 1.3634050774944872]
+-6.27935381
+[0.39566346272656694, -1.682242752146247, 0.4674818456204878]
+-1.1084951
+[0.13055589978807816, -1.6821267522002494, 0.15910217557314077]
+65.58070443
+[0.27638633468013285, 1.1741958325033757, 1.359220673768153]
+10.30662607
+[0.8015793042340994, -1.3107675554786464, 1.2112746779577124]
+-7.12601719
+[1.1276158144716721, -0.18502400862421853, 1.4800347737040116]
+-7.2327105
+[1.3406260585320342, 1.426072101772327, 1.1315826861224447]
+-9.06377695
+[1.172328113256835, 1.4295430294010014, 1.915353771208993]
+-5.99833314
+[1.8795975781044238, 0.083169635727661, 1.8483449168154649]
+-4.2747424
+```
+it will output parameters and energy for each calculation.
 
 ## TODO
