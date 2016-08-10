@@ -23,6 +23,7 @@ So we get a python function with structure parameters(positions of atoms) as arg
 which call VASP and return energy.
 
 #### A Test
+
 Try:
 ```
 # git clone git@github.com:zh19970205/find_me.git
@@ -58,7 +59,18 @@ c       0.1     2
 }}
 ```
 
-ATTENTION: find_me need VASP without mpi, or there will be conflict between mpi in VASP and it in find_me. 
+#### instruction for POSCAR
+
+- {...} means this should be replace before calling VASP, and inside it, you can write expression like {(r)*cos(theta)}, this is useful if you know about some symmetry of the structure
+- variables should be in (...), for parsing easier
+- inside {{...}}, there is some options, eg: precision means decimal places, 
+there are some options for random search: cores and times(the totally structure you will calculate is cores*times), 
+there are some options for pso: omega, phip, phig.
+- after vars, there is variables and its domain
+
+#### Attention
+
+find_me need VASP without mpi, or there will be conflict between mpi in VASP and it in find_me. 
 It is general knowledge that parallel program isn't as efficient as serial program. 
 
 ![http://cms.mpi.univie.ac.at/vasp/vasp/img49.png](http://cms.mpi.univie.ac.at/vasp/vasp/img49.png)
