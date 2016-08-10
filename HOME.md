@@ -186,3 +186,15 @@ at first exploration has more weight and later exploitation has.
 This balance is maintained automatically in Bayesian Optimization.
 
 ## TODO
+
+- Compiling Optimization for VASP(Gamma Point Only)
+- Set lower precision to accelerate calculation(dynamic, because it may be useful only at first)
+- Get info of relaxation in VASP
+- Can WAVECAR be used?
+- Other OM combined with ML?(PSO?)
+- Learn to use Spearmint
+- Know about GP and Stochastic Process
+- Can Spearmint be separated more with VASP?
+- integrated dft and opt(OK, Think too much)
+- Basin Hopping?
+- AIRSS?
