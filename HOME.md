@@ -12,7 +12,7 @@ with calculation and optimization,
 
 it output the global minimum energy structure.
 
-## Did
+## Did And Test
 
 ### A wrap for VASP
 
@@ -33,8 +33,8 @@ Try:
 # python
 ...
 >>> from shared import get_energy
->>> get_energy([1,1,1],0,0)
--10.57472652
+>>> get_energy([1,1.5,1.2],0,0)
+-7.96509304
 ```
 
 get_data.sh is just a script copying POSCAR, POTCAR, and config.json from test/ to .
@@ -70,6 +70,9 @@ there are some options for random search: cores and times(the totally structure 
 there are some options for pso: omega, phip, phig.
 - after vars, there is variables and its domain
 
+As you see above, {(a)} will be replaced by 1 and {(b)} replaced by 1.5 and {(c)} replaced by 1.2, 
+and then python will call VASP and get the last TOTEN from OUTCAR
+
 #### Attention
 
 find_me need VASP **without** mpi, or there will be conflict between mpi in VASP and it in find_me. 
@@ -81,7 +84,7 @@ so we decide to give the parallel chance to optimization method, for its good pa
 
 So please compile a version without mpi for VASP and rename it as "vasp_without_mpi" and put it into $PATH
 
-### [PSO](https://en.wikipedia.org/wiki/Particle_swarm_optimization)
+### link with [PSO](https://en.wikipedia.org/wiki/Particle_swarm_optimization)
 
 the code is in [pso_find_me.py](https://github.com/zh19970205/find_me/blob/master/pso_find_me.py), Just for test and contrasts. You can ignore it. 
 
@@ -134,5 +137,13 @@ and set times 3 and cores 3 in POSCAR, and
 -4.2747424
 ```
 it will output parameters and energy for each calculation.
+
+### link with [Spearmint](https://github.com/HIPS/Spearmint)
+
+Spearmint need a config.json([example](https://github.com/zh19970205/find_me/blob/master/test/H2O/config.json)), 
+and a python script with main function in it. 
+
+So we just wrap a function for Spearmint over shared.py 
+in [spearmint_link.py](https://github.com/zh19970205/find_me/blob/master/spearmint_link.py) 
 
 ## TODO
