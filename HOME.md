@@ -22,8 +22,40 @@ with parser [shared.py](https://github.com/zh19970205/find_me/blob/master/shared
 So we get a python function with structure parameters(positions of atoms) as arguments, 
 which call VASP and return energy.
 
-## Some Test
-
+#### A Test
+try:
+```
+# git clone git@github.com:zh19970205/find_me.git
+...
+# cd find_me
+# ./get_data.sh H2O
+# python
+...
+>>> from shared import get_energy
+>>> get_energy([1,1,1],0,0)
+-10.57472652
+```
+POSCAR:
+```
+H2O
+1.00
+5       0       0
+0       5       0
+0       0       5
+H       O
+2       1
+cart
+0.00    0.00    0.00
+{(a)}   0.00    0.00
+{(b)}   {(c)}   0.00
+{{
+precision       2
+vars
+a       0.1     2
+b       -2      2
+c       0.1     2
+}}
+```
 ## About repo
 
 - please ignore README.md
