@@ -23,7 +23,7 @@ So we get a python function with structure parameters(positions of atoms) as arg
 which call VASP and return energy.
 
 #### A Test
-try:
+Try:
 ```
 # git clone git@github.com:zh19970205/find_me.git
 ...
@@ -35,6 +35,7 @@ try:
 >>> get_energy([1,1,1],0,0)
 -10.57472652
 ```
+
 POSCAR:
 ```
 H2O
@@ -56,6 +57,12 @@ b       -2      2
 c       0.1     2
 }}
 ```
+
+ATTENTION: find_me need VASP without mpi, or there will be conflict between mpi in VASP and it in find_me. 
+It is a general knowledge that parallel program isn't as efficient as serial program. 
+![http://cms.mpi.univie.ac.at/vasp/vasp/img49.png](http://cms.mpi.univie.ac.at/vasp/vasp/img49.png)
+so we decide to give the parallel chance to optimization method, for it good parallel performance. 
+
 ## About repo
 
 - please ignore README.md
