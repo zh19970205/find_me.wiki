@@ -19,6 +19,7 @@ it output the global minimum energy structure.
 As you see in [POSCAR example](https://github.com/zh19970205/find_me/blob/master/test/H2O/POSCAR), 
 We define a format to get the true POSCAR for VASP, 
 with parser [shared.py](https://github.com/zh19970205/find_me/blob/master/shared.py). 
+
 So we get a python function with structure parameters(positions of atoms) as arguments, 
 which call VASP and return energy.
 
@@ -141,7 +142,9 @@ it will output parameters and energy for each calculation.
 ### link with [Spearmint](https://github.com/HIPS/Spearmint)
 
 Spearmint is an implementation of [Bayesian Optimization](https://en.wikipedia.org/wiki/Bayesian_optimization). 
-When it work, it play a role as manager to call function you supply.
+When it work, it play a role as a manager to call function you supply.
+
+#### Code
 
 Spearmint need a config.json([example](https://github.com/zh19970205/find_me/blob/master/test/H2O/config.json)), 
 and a python script with main function in it. 
@@ -149,6 +152,21 @@ and a python script with main function in it.
 So we just wrap a function for Spearmint over shared.py 
 in [spearmint_link.py](https://github.com/zh19970205/find_me/blob/master/spearmint_link.py) 
 
+#### Test
 
+Try:
+```
+# mkdir ~/var
+# mongod --fork --logpath ~/var/mongodb/log --dbpath ~/var/mongodb
+# python \</path/to/python/library/directory\>/site-packages/spearmint/main.py .
+```
+then you will get many 00000***.out in output/
+```
+# cat output/* | grep Got\ result | sed s/Got\ result\ //
+```
+then you get the output energy for each step
+
+#### Attention
+- Spearmint require pymongo, numpy, scipy and mongdb。
 
 ## TODO
