@@ -71,7 +71,7 @@ there are some options for pso: omega, phip, phig.
 - after vars, there is variables and its domain
 
 As you see above, {(a)} will be replaced by 1 and {(b)} replaced by 1.5 and {(c)} replaced by 1.2, 
-and then python will call VASP and get the last TOTEN from OUTCAR
+and then python will call VASP and get **the last TOTEN from OUTCAR**.
 
 #### Attention
 
@@ -140,10 +140,15 @@ it will output parameters and energy for each calculation.
 
 ### link with [Spearmint](https://github.com/HIPS/Spearmint)
 
+Spearmint is an implementation of [Bayesian Optimization](https://en.wikipedia.org/wiki/Bayesian_optimization). 
+When it work, it play a role as manager to call function you supply.
+
 Spearmint need a config.json([example](https://github.com/zh19970205/find_me/blob/master/test/H2O/config.json)), 
 and a python script with main function in it. 
 
 So we just wrap a function for Spearmint over shared.py 
 in [spearmint_link.py](https://github.com/zh19970205/find_me/blob/master/spearmint_link.py) 
+
+
 
 ## TODO
