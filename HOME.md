@@ -167,6 +167,18 @@ then you will get many 00000***.out in output/
 then you get the output energy for each step
 
 #### Attention
-- Spearmint require pymongo, numpy, scipy and mongdb。
+- Spearmint require pymongo, numpy, scipy and mongdb.
+
+#### Some output
+
+H2O(3 param)
+
+![H2O](https://raw.githubusercontent.com/zh19970205/find_me/master/images/H2O.bmp)
+
+NH3(6 param)
+
+![NH3](https://raw.githubusercontent.com/zh19970205/find_me/master/images/NH3.bmp)
+
+x axis is iteration step and y axis is energy(eV)
 
 ## TODO
