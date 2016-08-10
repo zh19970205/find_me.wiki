@@ -5,9 +5,12 @@ Find_me is optimization software for minimum energy structure **under developmen
 ## Our Goal
 
 Input element and atoms number, 
-with optimization method, and DFT(VASP), 
-during calculation and optimization, 
-and it output the global minimum energy structure.
+
+via optimization method, and DFT(VASP), 
+
+with calculation and optimization, 
+
+it output the global minimum energy structure.
 
 ## What We Did
 
