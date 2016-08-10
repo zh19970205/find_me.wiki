@@ -59,9 +59,13 @@ c       0.1     2
 ```
 
 ATTENTION: find_me need VASP without mpi, or there will be conflict between mpi in VASP and it in find_me. 
-It is a general knowledge that parallel program isn't as efficient as serial program. 
+It is general knowledge that parallel program isn't as efficient as serial program. 
+
 ![http://cms.mpi.univie.ac.at/vasp/vasp/img49.png](http://cms.mpi.univie.ac.at/vasp/vasp/img49.png)
-so we decide to give the parallel chance to optimization method, for it good parallel performance. 
+
+so we decide to give the parallel chance to optimization method, for its good parallel performance. 
+
+So please compile a version without mpi for VASP and rename it as "vasp_without_mpi" and put it into $PATH
 
 ## About repo
 
