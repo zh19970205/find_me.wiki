@@ -179,6 +179,10 @@ NH3(6 param)
 
 ![NH3](https://raw.githubusercontent.com/zh19970205/find_me/master/images/NH3.bmp)
 
-x axis is iteration step and y axis is energy(eV)
+x axis is iteration step and y axis is energy(eV).
+
+As you see, it seems that there are two element during optimization: exploration and exploitation, 
+at first exploration has more weight and later exploitation has.
+This balance is maintained automatically in Bayesian Optimization.
 
 ## TODO
