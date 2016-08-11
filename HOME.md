@@ -1,5 +1,7 @@
 # FIND_ME
 
+*The latest wiki can be found at <https://github.com/zh19970205/find_me/blob/master/README.md>, since it isn't convenient to edit wiki in github.*
+
 Find_me is optimization software for minimum energy structure **under development**.
 
 ## Our Goal
